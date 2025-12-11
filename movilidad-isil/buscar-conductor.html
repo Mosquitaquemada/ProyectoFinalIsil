@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Movilidad - Movilidad ISI</title>
+    <link rel="stylesheet" href="css/style-buscar-conductor.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="main-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html">
+            <div class="brand-logo">🚗</div>
+            <span class="brand-text">Movilidad ISI</span>
+        </a>
+
+        <button id="btn-menu" class="hamburger" aria-label="Abrir menú">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+
+        <nav class="nav" id="nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="buscar-conductor.html" class="nav-link" aria-current="page">Buscar</a></li>
+                <li class="nav-item"><a href="registrar-conductor.html" class="nav-link">Registrar</a></li>
+                <li class="nav-item"><a href="inicio-conductor.html" class="nav-link">Panel</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <!-- TARJETA DE BÚSQUEDA -->
+    <div class="search-card">
+        <div class="search-header">
+            <h2>¿A dónde vas?</h2>
+            <p>Encuentra tu movilidad entre campus</p>
+        </div>
+
+        <form id="buscarForm">
+            <div class="input-group">
+                <label for="campus-origen">DESDE</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📍</span>
+                    <select id="campus-origen" required>
+                        <option value="">Selecciona tu campus</option>
+                        <option value="san-isidro">San Isidro</option>
+                        <option value="miraflores">Miraflores</option>
+                        <option value="la-molina">La Molina</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="campus-destino">HACIA</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🎯</span>
+                    <select id="campus-destino" required>
+                        <option value="">Selecciona tu destino</option>
+                        <option value="san-isidro">San Isidro</option>
+                        <option value="miraflores">Miraflores</option>
+                        <option value="la-molina">La Molina</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="hora-salida">HORA DE SALIDA</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">⏰</span>
+                    <input type="time" id="hora-salida" required>
+                </div>
+            </div>
+
+            <div class="checkbox-container" onclick="document.getElementById('viaje-compartido').click()">
+                <input type="checkbox" id="viaje-compartido" checked onclick="event.stopPropagation()">
+                <label for="viaje-compartido" onclick="event.preventDefault()">
+                    Viaje compartido
+                </label>
+                <span class="discount-badge">-30%</span>
+            </div>
+
+            <button type="submit" class="btn-search" id="btn-buscar">
+                Buscar conductores
+            </button>
+        </form>
+
+        <div id="mensaje"></div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div id="resultados"></div>
+</div>
+
+<script>
+// Datos de ejemplo
+const conductoresDisponibles = [
+    {
+        id: 1,
+        nombre: "Carlos Mendoza",
+        tipo: "Profesor",
+        vehiculo: "Toyota Corolla",
+        placa: "ABC-123",
+        asientos: 3,
+        precio: 5,
+        rutas: ["san-isidro-miraflores", "miraflores-san-isidro"],
+        horarios: ["08:00", "14:00", "18:00"],
+        rating: 4.8
+    },
+    {
+        id: 2,
+        nombre: "María González",
+        tipo: "Alumna",
+        vehiculo: "Honda Civic",
+        placa: "XYZ-789",
+        asientos: 2,
+        precio: 4,
+        rutas: ["la-molina-san-isidro", "san-isidro-la-molina"],
+        horarios: ["07:30", "13:00", "17:00"],
+        rating: 4.9
+    },
+    {
+        id: 3,
+        nombre: "Roberto Silva",
+        tipo: "Profesor",
+        vehiculo: "Nissan Sentra",
+        placa: "DEF-456",
+        asientos: 4,
+        precio: 6,
+        rutas: ["miraflores-la-molina", "la-molina-miraflores"],
+        horarios: ["08:30", "15:00", "19:00"],
+        rating: 4.7
+    },
+    {
+        id: 4,
+        nombre: "Ana Torres",
+        tipo: "Alumna",
+        vehiculo: "Mazda 3",
+        placa: "GHI-321",
+        asientos: 3,
+        precio: 5,
+        rutas: ["san-isidro-la-molina", "la-molina-san-isidro", "miraflores-san-isidro"],
+        horarios: ["09:00", "16:00"],
+        rating: 4.6
+    }
+];
+
+const form = document.getElementById('buscarForm');
+const btnBuscar = document.getElementById('btn-buscar');
+const resultadosDiv = document.getElementById('resultados');
+const mensajeDiv = document.getElementById('mensaje');
+const btnMenu = document.getElementById('btn-menu');
+const nav = document.getElementById('nav');
+
+// Menú hamburguesa
+btnMenu.addEventListener('click', () => {
+    nav.classList.toggle('open');
+});
+
+document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !btnMenu.contains(e.target)) {
+        nav.classList.remove('open');
+    }
+});
+
+function mostrarMensaje(texto, tipo = 'info') {
+    mensajeDiv.innerHTML = `<div class="message ${tipo}-message">${texto}</div>`;
+    setTimeout(() => {
+        mensajeDiv.innerHTML = '';
+    }, 4000);
+}
+
+function horarioCercano(horaSeleccionada, horariosDisponibles) {
+    const [horaS, minS] = horaSeleccionada.split(':').map(Number);
+    const minutosSeleccionados = horaS * 60 + minS;
+    
+    return horariosDisponibles.some(h => {
+        const [horaD, minD] = h.split(':').map(Number);
+        const minutosDisponibles = horaD * 60 + minD;
+        const diferencia = Math.abs(minutosSeleccionados - minutosDisponibles);
+        return diferencia <= 60;
+    });
+}
+
+function buscarConductores(origen, destino, hora) {
+    const ruta = `${origen}-${destino}`;
+    return conductoresDisponibles.filter(conductor => {
+        return conductor.rutas.includes(ruta) && horarioCercano(hora, conductor.horarios);
+    });
+}
+
+function mostrarResultados(conductores, compartido) {
+    if (conductores.length === 0) {
+        resultadosDiv.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">😔</div>
+                <h3 class="empty-title">No hay conductores disponibles</h3>
+                <p class="empty-text">Intenta con otra hora o ruta diferente</p>
+            </div>
+        `;
+        return;
+    }
+    
+    const header = `
+        <div class="results-header">
+            <h3>Conductores disponibles</h3>
+            <p class="results-count">${conductores.length} ${conductores.length === 1 ? 'conductor encontrado' : 'conductores encontrados'}</p>
+        </div>
+    `;
+    
+    const cards = conductores.map(conductor => {
+        const precioFinal = compartido ? Math.round(conductor.precio * 0.7) : conductor.precio;
+        const precioOriginal = compartido ? `<div class="precio-original">S/. ${conductor.precio}.00</div>` : '';
+        const discountInfo = compartido ? `
+            <div class="discount-info">
+                <span>💰</span>
+                <span class="discount-info-text">Precio reducido por viaje compartido</span>
+            </div>
+        ` : '';
+        
+        const badgeTipo = conductor.tipo === "Profesor" 
+            ? `<span class="badge badge-profesor">👨‍🏫 ${conductor.tipo}</span>`
+            : `<span class="badge badge-alumno">🎓 ${conductor.tipo}</span>`;
+        
+        return `
+            <div class="conductor-card" data-id="${conductor.id}">
+                <div class="conductor-header">
+                    <div class="conductor-avatar">${conductor.nombre.charAt(0)}</div>
+                    <div class="conductor-info">
+                        <div class="conductor-nombre">${conductor.nombre}</div>
+                        <div class="conductor-badges">
+                            ${badgeTipo}
+                            <span class="badge badge-rating">⭐ ${conductor.rating}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conductor-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">🚗</span>
+                        <span class="detail-text">${conductor.vehiculo}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🔢</span>
+                        <span class="detail-text">${conductor.placa}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🪑</span>
+                        <span class="detail-text">${conductor.asientos} asientos</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">📱</span>
+                        <span class="detail-text">Contactar</span>
+                    </div>
+                </div>
+
+                <div class="horarios-disponibles">
+                    <div class="horarios-title">Horarios disponibles</div>
+                    <div class="horarios-list">
+                        ${conductor.horarios.map(h => `<span class="horario-chip">${h}</span>`).join('')}
+                    </div>
+                </div>
+                
+                ${discountInfo}
+                
+                <div class="conductor-footer">
+                    <div class="precio-container">
+                        ${precioOriginal}
+                        <div class="precio-final">S/. ${precioFinal}</div>
+                    </div>
+                    <button class="btn-reservar" onclick="reservar(${conductor.id})">
+                        Reservar
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    resultadosDiv.innerHTML = header + cards;
+}
+
+function reservar(conductorId) {
+    const conductor = conductoresDisponibles.find(c => c.id === conductorId);
+    if (conductor) {
+        mostrarMensaje(`✅ Reserva solicitada con ${conductor.nombre}. El conductor recibirá tu solicitud.`, 'success');
+        setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 500);
+    }
+}
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const origen = document.getElementById('campus-origen').value;
+    const destino = document.getElementById('campus-destino').value;
+    const hora = document.getElementById('hora-salida').value;
+    const compartido = document.getElementById('viaje-compartido').checked;
+    
+    if (origen === destino) {
+        mostrarMensaje('❌ El origen y destino no pueden ser el mismo campus', 'error');
+        return;
+    }
+    
+    btnBuscar.disabled = true;
+    btnBuscar.textContent = 'Buscando...';
+    resultadosDiv.innerHTML = `
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Buscando conductores disponibles...</div>
+        </div>
+    `;
+    
+    setTimeout(() => {
+        const conductores = buscarConductores(origen, destino, hora);
+        mostrarResultados(conductores, compartido);
+        btnBuscar.disabled = false;
+        btnBuscar.textContent = 'Buscar conductores';
+        
+        if (conductores.length > 0) {
+            resultadosDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }, 1200);
+});
+
+window.reservar = reservar;
+</script>
+
+</body>
+</html>

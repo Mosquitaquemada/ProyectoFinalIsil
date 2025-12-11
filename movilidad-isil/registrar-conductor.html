@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse como Conductor - Movilidad ISI</title>
+    <link rel="stylesheet" href="css/style-registrar-conductor.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="main-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html">
+            <div class="brand-logo">🚗</div>
+            <span class="brand-text">Movilidad ISI</span>
+        </a>
+
+        <button id="btn-menu" class="hamburger" aria-label="Abrir menú">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+
+        <nav class="nav" id="nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="buscar-conductor.html" class="nav-link">Buscar</a></li>
+                <li class="nav-item"><a href="registrar-conductor.html" class="nav-link" aria-current="page">Registrar</a></li>
+                <li class="nav-item"><a href="inicio-conductor.html" class="nav-link">Panel</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <!-- PROGRESS BAR -->
+    <div class="progress-container">
+        <div class="progress-title">Progreso del registro</div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar" style="width: 25%"></div>
+        </div>
+        <div class="progress-steps">
+            <div class="progress-step active" id="step1">1. Personal</div>
+            <div class="progress-step" id="step2">2. Vehículo</div>
+            <div class="progress-step" id="step3">3. Documentos</div>
+            <div class="progress-step" id="step4">4. Confirmación</div>
+        </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+        <div class="form-header">
+            <h2>Regístrate como conductor</h2>
+            <p>Completa el formulario para verificar tu cuenta</p>
+        </div>
+
+        <form id="registroForm">
+            <!-- PASO 1: INFORMACIÓN PERSONAL -->
+            <div class="form-section active" id="section1">
+                <div class="section-title">
+                    <span class="section-icon">👤</span>
+                    Información Personal
+                </div>
+
+                <div class="info-box info">
+                    <span class="info-box-icon">ℹ️</span>
+                    <div class="info-box-content">
+                        <div class="info-box-title">Requisito importante</div>
+                        <div class="info-box-text">Debes ser estudiante o profesor de ISIL con correo institucional válido.</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Nombre completo <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="nombre" required placeholder="Ej: Juan Pérez García">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Correo institucional <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="email" required placeholder="nombre@isil.pe">
+                    </div>
+                    <div class="input-help">Debe ser tu correo institucional de ISIL</div>
+                </div>
+
+                <div class="input-group">
+                    <label>Teléfono <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📱</span>
+                        <input type="tel" id="telefono" required placeholder="999 999 999">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Tipo de usuario <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="alumno" name="tipo" value="alumno" checked>
+                            <label for="alumno" class="radio-label">🎓 Alumno</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="profesor" name="tipo" value="profesor">
+                            <label for="profesor" class="radio-label">👨‍🏫 Profesor</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 2: INFORMACIÓN DEL VEHÍCULO -->
+            <div class="form-section" id="section2">
+                <div class="section-title">
+                    <span class="section-icon">🚗</span>
+                    Información del Vehículo
+                </div>
+
+                <div class="input-group">
+                    <label>Marca del vehículo <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🚗</span>
+                        <select id="marca" required>
+                            <option value="">Selecciona la marca</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="honda">Honda</option>
+                            <option value="nissan">Nissan</option>
+                            <option value="hyundai">Hyundai</option>
+                            <option value="kia">Kia</option>
+                            <option value="mazda">Mazda</option>
+                            <option value="chevrolet">Chevrolet</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Modelo <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🚙</span>
+                        <input type="text" id="modelo" required placeholder="Ej: Corolla, Civic, Sentra">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Año <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📅</span>
+                        <input type="number" id="anio" required placeholder="2020" min="2000" max="2025">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Placa <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔢</span>
+                        <input type="text" id="placa" required placeholder="ABC-123" maxlength="7">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Color <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🎨</span>
+                        <input type="text" id="color" required placeholder="Ej: Plata, Negro, Blanco">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Número de asientos disponibles <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🪑</span>
+                        <select id="asientos" required>
+                            <option value="">Selecciona</option>
+                            <option value="1">1 asiento</option>
+                            <option value="2">2 asientos</option>
+                            <option value="3">3 asientos</option>
+                            <option value="4">4 asientos</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 3: DOCUMENTOS -->
+            <div class="form-section" id="section3">
+                <div class="section-title">
+                    <span class="section-icon">📄</span>
+                    Documentos Requeridos
+                </div>
+
+                <div class="info-box warning">
+                    <span class="info-box-icon">⚠️</span>
+                    <div class="info-box-content">
+                        <div class="info-box-title">Documentos obligatorios</div>
+                        <div class="info-box-text">Todos los documentos deben estar vigentes y ser legibles.</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Licencia de conducir <span class="required">*</span></label>
+                    <div class="file-upload">
+                        <input type="file" id="licencia" accept="image/*,application/pdf" required>
+                        <div class="file-upload-icon">📋</div>
+                        <div class="file-upload-text">Haz clic para subir</div>
+                        <div class="file-upload-hint">PDF o imagen (máx. 5MB)</div>
+                    </div>
+                    <div id="licenciaName"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>SOAT vigente <span class="required">*</span></label>
+                    <div class="file-upload">
+                        <input type="file" id="soat" accept="image/*,application/pdf" required>
+                        <div class="file-upload-icon">🛡️</div>
+                        <div class="file-upload-text">Haz clic para subir</div>
+                        <div class="file-upload-hint">PDF o imagen (máx. 5MB)</div>
+                    </div>
+                    <div id="soatName"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Tarjeta de propiedad <span class="required">*</span></label>
+                    <div class="file-upload">
+                        <input type="file" id="tarjeta" accept="image/*,application/pdf" required>
+                        <div class="file-upload-icon">📄</div>
+                        <div class="file-upload-text">Haz clic para subir</div>
+                        <div class="file-upload-hint">PDF o imagen (máx. 5MB)</div>
+                    </div>
+                    <div id="tarjetaName"></div>
+                </div>
+            </div>
+
+            <!-- PASO 4: CONFIRMACIÓN -->
+            <div class="form-section" id="section4">
+                <div class="section-title">
+                    <span class="section-icon">✅</span>
+                    Confirmación y Términos
+                </div>
+
+                <div class="info-box success">
+                    <span class="info-box-icon">🎉</span>
+                    <div class="info-box-content">
+                        <div class="info-box-title">¡Casi listo!</div>
+                        <div class="info-box-text">Revisa tu información y acepta los términos para finalizar.</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Rutas que ofreces</label>
+                    <textarea id="rutas" placeholder="Ej: San Isidro - Miraflores (lunes a viernes, 8:00 AM y 6:00 PM)"></textarea>
+                    <div class="input-help">Describe las rutas y horarios aproximados que podrías ofrecer</div>
+                </div>
+
+                <div class="input-group">
+                    <label>Precio por viaje (S/.)</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">💰</span>
+                        <input type="number" id="precio" placeholder="5" min="3" max="20" step="0.5">
+                    </div>
+                    <div class="input-help">Precio sugerido entre S/. 4 - 6 por trayecto</div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terminos" required>
+                    <label for="terminos">
+                        Acepto los <a href="#" target="_blank">términos y condiciones</a> y 
+                        la <a href="#" target="_blank">política de privacidad</a> de Movilidad ISI
+                    </label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="verificacion" required>
+                    <label for="verificacion">
+                        Confirmo que toda la información proporcionada es verdadera y que mis documentos están vigentes
+                    </label>
+                </div>
+            </div>
+
+            <!-- PANTALLA DE ÉXITO -->
+            <div class="success-screen" id="successScreen">
+                <div class="success-icon">✓</div>
+                <h2 class="success-title">¡Registro exitoso!</h2>
+                <p class="success-text">
+                    Tu solicitud ha sido enviada. Verificaremos tu información y te 
+                    notificaremos por correo en las próximas 24-48 horas.
+                </p>
+                <a href="index.html" class="btn btn-primary">Volver al inicio</a>
+            </div>
+
+            <!-- BOTONES DE NAVEGACIÓN -->
+            <div class="form-buttons" id="formButtons">
+                <button type="button" class="btn btn-secondary" id="btnPrev" style="display: none;">
+                    ← Anterior
+                </button>
+                <button type="button" class="btn btn-primary" id="btnNext">
+                    Siguiente →
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/registro.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Conductor - Movilidad ISI</title>
+    <link rel="stylesheet" href="css/styles-panel.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="main-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html">
+            <div class="brand-logo">🚗</div>
+            <span class="brand-text">Movilidad ISI</span>
+        </a>
+
+        <button id="btn-menu" class="hamburger" aria-label="Abrir menú">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+
+        <nav class="nav" id="nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="buscar-conductor.html" class="nav-link">Buscar</a></li>
+                <li class="nav-item"><a href="registrar-conductor.html" class="nav-link">Registrar</a></li>
+                <li class="nav-item"><a href="inicio-conductor.html" class="nav-link" aria-current="page">Panel</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+        <div class="welcome-avatar">CM</div>
+        <div class="welcome-content">
+            <h1 class="welcome-title">¡Hola, Carlos Mendoza! 👋</h1>
+            <p class="welcome-subtitle">Bienvenido a tu panel de conductor</p>
+        </div>
+        <div class="welcome-actions">
+            <button class="btn-toggle active" id="btnEstado">
+                <span id="estadoText">🟢 Disponible</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- STATS GRID -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-label">Viajes hoy</div>
+                <div class="stat-icon">🚗</div>
+            </div>
+            <div class="stat-value">8</div>
+            <div class="stat-change positive">↑ +2 vs ayer</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-label">Ganancias hoy</div>
+                <div class="stat-icon">💰</div>
+            </div>
+            <div class="stat-value">S/. 40</div>
+            <div class="stat-change positive">↑ +15%</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-label">Calificación</div>
+                <div class="stat-icon">⭐</div>
+            </div>
+            <div class="stat-value">4.8</div>
+            <div class="stat-change positive">↑ +0.2</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-label">Total viajes</div>
+                <div class="stat-icon">📊</div>
+            </div>
+            <div class="stat-value">156</div>
+            <div class="stat-change positive">Este mes</div>
+        </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="content-grid">
+        <!-- SOLICITUDES -->
+        <div class="solicitudes-card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    📬 Solicitudes pendientes
+                    <span class="badge-count" id="countBadge">3</span>
+                </h2>
+            </div>
+
+            <div id="solicitudesContainer">
+                <!-- Solicitudes se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="actions-card">
+            <div class="card-header">
+                <h2 class="card-title">⚡ Acciones rápidas</h2>
+            </div>
+
+            <button class="action-button" id="btnPublicarViaje">
+                <div class="action-icon">➕</div>
+                <div class="action-content">
+                    <h3>Publicar viaje</h3>
+                    <p>Ofrece un nuevo viaje</p>
+                </div>
+            </button>
+
+            <button class="action-button" id="btnHistorial">
+                <div class="action-icon">📋</div>
+                <div class="action-content">
+                    <h3>Ver historial</h3>
+                    <p>Revisa tus viajes pasados</p>
+                </div>
+            </button>
+
+            <button class="action-button" id="btnEstadisticas">
+                <div class="action-icon">📊</div>
+                <div class="action-content">
+                    <h3>Estadísticas</h3>
+                    <p>Análisis detallado</p>
+                </div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="js/panel.js"></script>
+
+</body>
+</html>

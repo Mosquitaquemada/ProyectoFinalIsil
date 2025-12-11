@@ -1,0 +1,743 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #0a1a2e 0%, #1e3a5f 100%);
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* ============================
+   NAVBAR
+============================ */
+.main-header {
+    background: rgba(15, 30, 50, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(100, 200, 255, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+}
+
+.brand-logo {
+    font-size: 32px;
+    filter: drop-shadow(0 0 10px rgba(64, 196, 255, 0.5));
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #40c4ff, #0288d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav {
+    display: flex;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.nav-link {
+    padding: 10px 18px;
+    color: rgba(200, 230, 255, 0.9);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background: rgba(64, 196, 255, 0.15);
+    color: #ffffff;
+}
+
+.nav-link[aria-current="page"] {
+    background: rgba(64, 196, 255, 0.2);
+    color: #40c4ff;
+}
+
+.hamburger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(64, 196, 255, 0.1);
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hamburger-line {
+    width: 20px;
+    height: 2px;
+    background: #40c4ff;
+    margin: 3px 0;
+    border-radius: 2px;
+}
+
+@media (max-width: 860px) {
+    .nav {
+        position: absolute;
+        top: 76px;
+        right: 16px;
+        background: rgba(15, 30, 50, 0.98);
+        backdrop-filter: blur(30px);
+        border: 1px solid rgba(64, 196, 255, 0.2);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 20px 60px rgba(0, 50, 100, 0.5);
+        transform: scale(0.95);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
+    
+    .nav.open {
+        transform: scale(1);
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ============================
+   CONTAINER
+============================ */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+}
+
+/* ============================
+   PROGRESS BAR
+============================ */
+.progress-container {
+    background: rgba(64, 196, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(64, 196, 255, 0.1);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.progress-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(200, 230, 255, 0.8);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.progress-bar-bg {
+    background: rgba(64, 196, 255, 0.1);
+    height: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #40c4ff, #0288d1);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 20px rgba(64, 196, 255, 0.5);
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.progress-step {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(200, 230, 255, 0.4);
+}
+
+.progress-step.active {
+    color: #40c4ff;
+}
+
+.progress-step.completed {
+    color: rgba(200, 230, 255, 0.7);
+}
+
+/* ============================
+   FORM CARD
+============================ */
+.form-card {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 32px 28px;
+    box-shadow: 0 20px 60px rgba(0, 50, 100, 0.3);
+    animation: slideUp 0.6s ease;
+    border: 1px solid rgba(64, 196, 255, 0.2);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-header {
+    margin-bottom: 28px;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0288d1, #40c4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.form-header p {
+    color: #4a6572;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* ============================
+   FORM SECTIONS
+============================ */
+.form-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.form-section.active {
+    display: block;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #01579b;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-icon {
+    font-size: 24px;
+}
+
+/* ============================
+   INPUT GROUPS
+============================ */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: #1a3c5e;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.required {
+    color: #d32f2f;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #0288d1;
+    pointer-events: none;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 16px 16px 16px 50px;
+    background: #e8f4fd;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a3c5e;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    background: #ffffff;
+    border-color: #40c4ff;
+    box-shadow: 0 0 0 4px rgba(64, 196, 255, 0.2);
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%230288d1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    padding-left: 16px;
+    padding-top: 16px;
+}
+
+.input-help {
+    font-size: 12px;
+    color: #78909c;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+/* Radio buttons personalizados */
+.radio-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.radio-option {
+    flex: 1;
+    position: relative;
+}
+
+.radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.radio-label {
+    display: block;
+    padding: 16px;
+    background: #e8f4fd;
+    border: 2px solid #bbdefb;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #01579b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.radio-option input[type="radio"]:checked + .radio-label {
+    background: linear-gradient(135deg, #bbdefb, #90caf9);
+    border-color: #0288d1;
+    color: #01579b;
+    box-shadow: 0 4px 12px rgba(2, 136, 209, 0.2);
+}
+
+.radio-label:hover {
+    transform: translateY(-2px);
+}
+
+/* File upload */
+.file-upload {
+    position: relative;
+    padding: 24px;
+    background: #e8f4fd;
+    border: 2px dashed #90caf9;
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.file-upload:hover {
+    background: #bbdefb;
+    border-color: #40c4ff;
+    transform: translateY(-2px);
+}
+
+.file-upload input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    padding: 0;
+}
+
+.file-upload-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+    color: #0288d1;
+}
+
+.file-upload-text {
+    font-weight: 600;
+    color: #0288d1;
+    margin-bottom: 4px;
+}
+
+.file-upload-hint {
+    font-size: 12px;
+    color: #78909c;
+}
+
+.file-name {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    color: #2e7d32;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ============================
+   CHECKBOX
+============================ */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #e8f4fd;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #0288d1;
+    margin-top: 2px;
+    padding: 0;
+}
+
+.checkbox-group label {
+    margin: 0;
+    color: #1a3c5e;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.4;
+}
+
+.checkbox-group a {
+    color: #0288d1;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.checkbox-group a:hover {
+    color: #01579b;
+}
+
+/* ============================
+   BUTTONS
+============================ */
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.btn {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0288d1, #01579b);
+    color: white;
+    box-shadow: 0 8px 24px rgba(2, 136, 209, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(2, 136, 209, 0.6);
+    background: linear-gradient(135deg, #40c4ff, #0288d1);
+}
+
+.btn-primary:disabled {
+    background: linear-gradient(135deg, #b3e5fc, #81d4fa);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: #e8f4fd;
+    color: #01579b;
+    border: 2px solid #90caf9;
+}
+
+.btn-secondary:hover {
+    background: #bbdefb;
+    transform: translateY(-2px);
+}
+
+/* ============================
+   INFO BOXES
+============================ */
+.info-box {
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.info-box-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.info-box-content {
+    flex: 1;
+}
+
+.info-box-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.info-box-text {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.info-box.info {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    color: #01579b;
+    border: 1px solid #90caf9;
+}
+
+.info-box.warning {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    color: #e65100;
+    border: 1px solid #ffcc80;
+}
+
+.info-box.success {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+/* ============================
+   SUCCESS SCREEN
+============================ */
+.success-screen {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+}
+
+.success-screen.active {
+    display: block;
+    animation: fadeIn 0.6s ease;
+}
+
+.success-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    margin: 0 auto 24px;
+    box-shadow: 0 12px 40px rgba(76, 175, 80, 0.4);
+    animation: scaleIn 0.6s ease;
+    color: white;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.success-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #01579b;
+    margin-bottom: 12px;
+}
+
+.success-text {
+    font-size: 15px;
+    color: #4a6572;
+    margin-bottom: 32px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .radio-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .container {
+        padding: 16px;
+    }
+
+    .form-card {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-header h2 {
+        font-size: 24px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .success-title {
+        font-size: 24px;
+    }
+
+    .success-text {
+        font-size: 14px;
+    }
+}
+
+/* ============================
+   EFECTOS ADICIONALES
+============================ */
+::selection {
+    background-color: rgba(64, 196, 255, 0.3);
+    color: white;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 30, 50, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #40c4ff, #0288d1);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #64d5ff, #40c4ff);
+}
